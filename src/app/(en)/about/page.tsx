@@ -28,13 +28,6 @@ export const metadata: Metadata = {
     "Conference Organizers in Dubai",
     "Event Production Company in Dubai UAE",
   ],
-  alternates: {
-    ...aboutSeo.alternates,
-    languages: {
-      "en-AE": "https://www.futurevision.ae/about",
-      "x-default": "https://www.futurevision.ae/about",
-    },
-  },
 };
 
 

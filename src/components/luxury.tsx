@@ -8,9 +8,11 @@ import { ParallaxContent, ParallaxReveal } from "./parallax";
 export function Monogram({
   className,
   size = "nav",
+  href = "/",
 }: {
   className?: string;
   size?: "nav" | "hero" | "footer";
+  href?: string;
 }) {
   const sizes = {
     nav: "h-11 w-auto max-w-[min(78vw,19rem)] sm:h-14 sm:max-w-[min(82vw,24rem)] lg:h-16 lg:max-w-[28rem]",
@@ -20,7 +22,7 @@ export function Monogram({
 
   return (
     <Link
-      href="/"
+      href={href}
       className={cn("inline-flex items-center group shrink-0", className)}
       aria-label="Future Vision — home"
     >

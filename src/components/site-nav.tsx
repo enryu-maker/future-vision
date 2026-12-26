@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { Monogram, GoldButton } from "./luxury";
 import { cn } from "@/lib/utils";
 import { SITE, PHONES } from "@/data/contact";
+import { ARABIC_PATHS, arabicPath } from "@/data/seo";
 
 const NAV = [
     { href: "/", label: "Home" },
@@ -22,6 +23,8 @@ export function SiteNav() {
     const [scrolled, setScrolled] = useState(false);
     const [open, setOpen] = useState(false);
     const pathname = usePathname();
+    // Same page in Arabic when there is one, otherwise the Arabic homepage.
+    const arabicHref = arabicPath(ARABIC_PATHS.includes(pathname) ? pathname : "/");
     const [prevPathname, setPrevPathname] = useState(pathname);
 
     if (pathname !== prevPathname) {
@@ -70,6 +73,7 @@ export function SiteNav() {
                         <a href={`mailto:${SITE.email}`} className="hover:text-orange-500 transition-colors">{SITE.email}</a>
                         <a href={`tel:${PHONES[0].tel}`} className="hover:text-orange-500 transition-colors">{PHONES[0].display}</a>
                     </div>
+                    <Link href={arabicHref} hrefLang="ar" lang="ar" className="text-sm text-white/80 hover:text-orange-500 transition-colors">العربية</Link>
                     <GoldButton to="/contact" variant="outline">Contact</GoldButton>
                 </div>
 
@@ -101,6 +105,7 @@ export function SiteNav() {
                                 </Link>
                             );
                         })}
+                        <Link href={arabicHref} hrefLang="ar" lang="ar" className="text-2xl font-bold text-white hover:text-orange-500 transition-colors">العربية</Link>
                         <div className="mt-2 flex flex-col gap-3 text-base text-white/80">
                             <a href={`mailto:${SITE.email}`} className="hover:text-orange-500 transition-colors">{SITE.email}</a>
                             <a href={`tel:${PHONES[0].tel}`} className="hover:text-orange-500 transition-colors">{PHONES[0].display}</a>

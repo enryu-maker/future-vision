@@ -3,12 +3,22 @@ import { ParallaxReveal } from "./parallax";
 
 export type Faq = { q: string; a: string };
 
-export function FaqSection({ index, faqs }: { index: string; faqs: readonly Faq[] }) {
+export function FaqSection({
+    index,
+    faqs,
+    label = "FAQs",
+    heading = "Common questions.",
+}: {
+    index?: string;
+    faqs: readonly Faq[];
+    label?: string;
+    heading?: string;
+}) {
     return (
         <ParallaxReveal as="section" className="bg-surface-2 py-28">
             <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-                <SectionLabel index={index} label="FAQs" />
-                <EditorialHeading className="mt-8">Common questions.</EditorialHeading>
+                <SectionLabel index={index} label={label} />
+                <EditorialHeading className="mt-8">{heading}</EditorialHeading>
                 <div className="mt-12 max-w-4xl space-y-9">
                     {faqs.map((f) => (
                         <div key={f.q}>

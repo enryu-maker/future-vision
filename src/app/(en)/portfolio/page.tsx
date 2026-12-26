@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PortfolioGallery } from "@/components/portfolio-gallery";
 import { PageSchema } from "@/components/structured-data";
 import { pageMetadata } from "@/data/seo";
 
@@ -9,11 +10,11 @@ export const metadata: Metadata = pageMetadata({
     path: "/portfolio",
 });
 
-export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
+export default function PortfolioPage() {
     return (
         <>
             <PageSchema name="Portfolio" path="/portfolio" />
-            {children}
+            <PortfolioGallery />
         </>
     );
 }

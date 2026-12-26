@@ -12,7 +12,7 @@ import {
 import { GalleryCard } from "@/components/gallery-card";
 import { HomeHero } from "@/components/home-hero";
 import { ParallaxReveal } from "@/components/parallax";
-import { PORTFOLIO_ITEMS, SERVICE_HERO_IMAGES } from "@/data/portfolio";
+import { eventHref, PORTFOLIO_ITEMS, SERVICE_HERO_IMAGES } from "@/data/portfolio";
 import { SITE } from "@/data/contact";
 import { pageMetadata } from "@/data/seo";
 
@@ -36,13 +36,6 @@ export const metadata: Metadata = {
     "Event Management Company in Dubai",
     "Event Organizers in Dubai UAE",
   ],
-  alternates: {
-    ...homeSeo.alternates,
-    languages: {
-      "en-AE": "https://www.futurevision.ae/",
-      "x-default": "https://www.futurevision.ae/",
-    },
-  },
 };
 
 const SERVICES = [
@@ -246,6 +239,7 @@ export default function Home() {
                                 alt={p.alt}
                                 eyebrow={p.cat}
                                 title={p.t}
+                                href={eventHref(p)}
                                 subtitle={p.place}
                             />
                         ))}

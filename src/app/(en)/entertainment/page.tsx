@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ContactBand, EditorialHeading, Hairline, SectionLabel } from "@/components/luxury";
+import { BranchLinks } from "@/components/branch-links";
 import { PageHero } from "@/components/page-hero";
 import { FaqSection } from "@/components/faq-section";
 import { PageSchema } from "@/components/structured-data";
 import { GalleryCard } from "@/components/gallery-card";
 import { ParallaxReveal } from "@/components/parallax";
-import { PORTFOLIO_ITEMS, SERVICE_HERO_IMAGES } from "@/data/portfolio";
+import { eventHref, PORTFOLIO_ITEMS, SERVICE_HERO_IMAGES } from "@/data/portfolio";
 import { pageMetadata } from "@/data/seo";
 
 const heroImg = SERVICE_HERO_IMAGES.entertainment;
@@ -21,13 +22,6 @@ export const metadata: Metadata = {
   ...entertainmentSeo,
   title: { absolute: "Entertainment Agency & Party Planners in Dubai UAE" },
   keywords: ["Entertainment Agency in Dubai UAE", "Party planners in Dubai"],
-  alternates: {
-    ...entertainmentSeo.alternates,
-    languages: {
-      "en-AE": "https://www.futurevision.ae/entertainment",
-      "x-default": "https://www.futurevision.ae/entertainment",
-    },
-  },
 };
 
 const CATEGORIES = [
@@ -101,6 +95,7 @@ export default function EntertainmentPage() {
                     <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed text-base">
                         Tell us your theme, venue and audience, and we will suggest performers to suit, along with the sound, lighting and staging they need.
                     </p>
+                    <BranchLinks service="entertainment teams" className="mt-4 max-w-2xl text-muted-foreground leading-relaxed text-base" />
                     <div className="mt-16 grid gap-px bg-border sm:grid-cols-3">
                         {CATEGORIES.map((c) => (
                             <div key={c.t} className="bg-surface p-8 lg:p-10 flex flex-col">
@@ -162,6 +157,7 @@ export default function EntertainmentPage() {
                                 alt={f.alt}
                                 eyebrow={`Entertainment · ${f.place}`}
                                 title={f.t}
+                                href={eventHref(f)}
                             />
                         ))}
                     </div>

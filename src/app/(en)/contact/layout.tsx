@@ -11,13 +11,6 @@ const contactSeo = pageMetadata({
 
 export const metadata: Metadata = {
   ...contactSeo,
-  alternates: {
-    ...contactSeo.alternates,
-    languages: {
-      "en-AE": "https://www.futurevision.ae/contact",
-      "x-default": "https://www.futurevision.ae/contact",
-    },
-  },
 };
 
 export default function ContactLayout({

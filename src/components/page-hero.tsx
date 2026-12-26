@@ -52,7 +52,7 @@ export function PageHero({
               }}
             />
             <div
-              className="absolute inset-0 hidden lg:block"
+              className="absolute inset-0 hidden lg:block rtl:-scale-x-100"
               style={{
                 background:
                   "linear-gradient(90deg, var(--background) 0%, oklch(0.99 0.006 95 / 0.45) 10%, transparent 24%)",

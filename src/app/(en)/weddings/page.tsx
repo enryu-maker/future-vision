@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { ContactBand, EditorialHeading, Hairline, SectionLabel } from "@/components/luxury";
+import { BranchLinks } from "@/components/branch-links";
 import { PageHero } from "@/components/page-hero";
 import { FaqSection } from "@/components/faq-section";
 import { PageSchema } from "@/components/structured-data";
 import { GalleryCard } from "@/components/gallery-card";
 import { ParallaxReveal } from "@/components/parallax";
 import { SITE } from "@/data/contact";
-import { SERVICE_HERO_IMAGES, PORTFOLIO_ITEMS } from "@/data/portfolio";
+import { eventHref, SERVICE_HERO_IMAGES, PORTFOLIO_ITEMS } from "@/data/portfolio";
 import { pageMetadata } from "@/data/seo";
 
 const heroImg = SERVICE_HERO_IMAGES.weddings;
@@ -29,13 +30,6 @@ export const metadata: Metadata = {
     "Indian Wedding Planner in Dubai UAE",
     "Destination Wedding Planner in Dubai UAE",
   ],
-  alternates: {
-    ...weddingsSeo.alternates,
-    languages: {
-      "en-AE": "https://www.futurevision.ae/weddings",
-      "x-default": "https://www.futurevision.ae/weddings",
-    },
-  },
 };
 
 const TRADITIONS = [
@@ -103,6 +97,7 @@ export default function WeddingsPage() {
             <p>
               Our warehouse and equipment division keeps us cost competitive while ensuring excellent quality — all within your desired budget.
             </p>
+            <BranchLinks service="wedding planners" />
             <p className="font-display italic text-orange-500 text-xl">
               Your wedding is something you&apos;ll treasure for the rest of your life.
             </p>
@@ -145,6 +140,7 @@ export default function WeddingsPage() {
                 alt={g.alt}
                 eyebrow={`Weddings · ${g.place}`}
                 title={g.t}
+                href={eventHref(g)}
               />
             ))}
           </div>

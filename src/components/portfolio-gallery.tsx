@@ -6,7 +6,7 @@ import { PageHero } from "@/components/page-hero";
 import { GalleryCard } from "@/components/gallery-card";
 import { ParallaxReveal } from "@/components/parallax";
 import { cn } from "@/lib/utils";
-import { PORTFOLIO_FILTERS, PORTFOLIO_ITEMS, SERVICE_HERO_IMAGES } from "@/data/portfolio";
+import { eventHref, PORTFOLIO_FILTERS, PORTFOLIO_ITEMS, SERVICE_HERO_IMAGES } from "@/data/portfolio";
 
 const heroImg = SERVICE_HERO_IMAGES.portfolio;
 
@@ -17,7 +17,7 @@ const FILTER_LABELS: Record<(typeof PORTFOLIO_FILTERS)[number], string> = {
     Entertainment: "Entertainment",
 };
 
-export default function PortfolioPage() {
+export function PortfolioGallery() {
     const [filter, setFilter] = useState<(typeof PORTFOLIO_FILTERS)[number]>("All");
     const items = filter === "All" ? PORTFOLIO_ITEMS : PORTFOLIO_ITEMS.filter((i) => i.cat === filter);
 
@@ -57,6 +57,7 @@ export default function PortfolioPage() {
                                 alt={p.alt}
                                 eyebrow={p.cat}
                                 title={p.t}
+                                href={eventHref(p)}
                                 subtitle={p.place}
                             />
                         ))}

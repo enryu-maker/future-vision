@@ -178,6 +178,14 @@
     }
 }
 
+/* Arabic letters join up, so letter-spacing breaks words. In the base layer, !important beats the utilities. */
+@layer base {
+    html[lang="ar"] * {
+        font-family: var(--font-arabic), sans-serif !important;
+        letter-spacing: 0 !important;
+    }
+}
+
 @utility eyebrow {
     font-family: var(--font-sans);
     font-size: 0.7rem;

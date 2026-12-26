@@ -1,5 +1,6 @@
 import logo from "@/assets/logo.png";
 import type { Faq } from "./faq-section";
+import { CITIES } from "@/data/cities";
 import { FOUNDER, OFFICES, PHONES, SITE } from "@/data/contact";
 
 const ORG_ID = `${SITE.url}/#organization`;
@@ -28,7 +29,9 @@ const schema = {
             parentOrganization: { "@id": ORG_ID },
             name: `${SITE.name} - ${office.city}`,
             url: `${SITE.url}/${office.slug}`,
-            image: `${SITE.url}${logo.src}`,
+            // Our own event photo for now; swap in photos of the office itself when we have them.
+            image: `${SITE.url}${CITIES[office.slug].image.src}`,
+            logo: `${SITE.url}${logo.src}`,
             email: SITE.email,
             telephone: PHONES[0].display,
             address: {
@@ -64,9 +67,13 @@ export function PageSchema({
     path,
     service,
     faqs,
+    home = { name: "Home", path: "" },
+    parent,
 }: {
     name: string;
     path: string;
+    home?: { name: string; path: string };
+    parent?: { name: string; path: string };
     service?: { type: string; description: string };
     faqs?: readonly Faq[];
 }) {
@@ -78,10 +85,12 @@ export function PageSchema({
                 "@graph": [
                     {
                         "@type": "BreadcrumbList",
-                        itemListElement: [
-                            { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
-                            { "@type": "ListItem", position: 2, name, item: url },
-                        ],
+                        itemListElement: [home, ...(parent ? [parent] : []), { name, path }].map((crumb, i) => ({
+                            "@type": "ListItem",
+                            position: i + 1,
+                            name: crumb.name,
+                            item: `${SITE.url}${crumb.path}`,
+                        })),
                     },
                     ...(service
                         ? [{

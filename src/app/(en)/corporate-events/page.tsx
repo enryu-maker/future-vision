@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ContactBand, EditorialHeading, Hairline, SectionLabel } from "@/components/luxury";
+import { BranchLinks } from "@/components/branch-links";
 import { PageHero } from "@/components/page-hero";
 import { FaqSection } from "@/components/faq-section";
 import { PageSchema } from "@/components/structured-data";
 import { GalleryCard } from "@/components/gallery-card";
 import { ParallaxReveal } from "@/components/parallax";
-import { PORTFOLIO_ITEMS, SERVICE_HERO_IMAGES } from "@/data/portfolio";
+import { eventHref, PORTFOLIO_ITEMS, SERVICE_HERO_IMAGES } from "@/data/portfolio";
 import { pageMetadata } from "@/data/seo";
 
 const heroImg = SERVICE_HERO_IMAGES.corporate;
@@ -27,13 +28,6 @@ export const metadata: Metadata = {
     "Award Ceremony organizers in Dubai",
     "Product Launch Company in Dubai",
   ],
-  alternates: {
-    ...corporateSeo.alternates,
-    languages: {
-      "en-AE": "https://www.futurevision.ae/corporate-events",
-      "x-default": "https://www.futurevision.ae/corporate-events",
-    },
-  },
 };
 
 
@@ -108,6 +102,7 @@ export default function CorporatePage() {
                         <p>
                             We work with clients from concept development and venue selection through technical planning to managing the actual event production — including travel, sound, light, stage setup, translation equipment, and exhibition stands.
                         </p>
+                        <BranchLinks service="corporate event planners" />
                         <p className="font-display text-2xl sm:text-3xl italic text-orange-500">
                            Creating premium events
                         </p>
@@ -159,6 +154,7 @@ export default function CorporatePage() {
                                 alt={f.alt}
                                 eyebrow={`Corporate · ${f.place}`}
                                 title={f.t}
+                                href={eventHref(f)}
                             />
                         ))}
                     </div>
