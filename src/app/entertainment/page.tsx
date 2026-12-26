@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ContactBand, EditorialHeading, Hairline, SectionLabel } from "@/components/luxury";
 import { PageHero } from "@/components/page-hero";
+import { FaqSection } from "@/components/faq-section";
+import { PageSchema } from "@/components/structured-data";
 import { GalleryCard } from "@/components/gallery-card";
 import { ParallaxReveal } from "@/components/parallax";
-import { SeoTags } from "@/components/seo-tags";
-import { ENTERTAINMENT_IMAGES, SERVICE_HERO_IMAGES } from "@/data/portfolio";
+import { PORTFOLIO_ITEMS, SERVICE_HERO_IMAGES } from "@/data/portfolio";
 import { pageMetadata } from "@/data/seo";
 
 const heroImg = SERVICE_HERO_IMAGES.entertainment;
@@ -33,17 +34,14 @@ const CATEGORIES = [
     {
         t: "Dance Shows",
         c: "Talented performers in Ballroom, Acrobatic, Arabian, and Indian styles — groups of two to eight for any occasion.",
-        tags: ["Live Entertainment Dubai", "Event Performers Dubai", "Event Entertainment Services Dubai"],
     },
     {
         t: "Entertainers",
         c: "Musicians, DJs, MC's, hostesses, and models for corporate events, weddings, and private parties.",
-        tags: ["Corporate Entertainment Dubai", "Entertainment Agency Dubai", "Artist Management Company Dubai"],
     },
     {
         t: "Magic & Illusion",
-        c: "Close-up and table magicians avaliable for children's parties, weddings, and corporate events.",
-        tags: ["Luxury Entertainment Dubai", "Event Performers Dubai"],
+        c: "Close-up and table magicians available for children's parties, weddings, and corporate events.",
     },
 ];
 
@@ -69,30 +67,39 @@ const ENTERTAINMENT_ACTS = [
     "Close-up Magicians",
 ];
 
-const FEATURED_LABELS = ["Live Concert Dubai", "Carnival Showgirls", "Silver Dance Performers"];
+const FAQS = [
+    { q: "What entertainment can I book for an event in Dubai?", a: "You can book live bands, DJs, musicians, dance shows, magicians, fire and laser shows, human statues, hostesses and a master of ceremony, all through one team." },
+    { q: "Do you provide sound, lighting and staging for performers?", a: "Yes. We supply the sound, lighting and staging each act needs, and manage them on the day." },
+    { q: "How do I choose the right entertainment for my event?", a: "Tell us your theme, venue and audience, and we will suggest performers to suit. A violinist works well at a formal corporate dinner, while a live band or DJ suits a party." },
+    { q: "How much does event entertainment cost in Dubai?", a: "The cost depends on the act, the length of the performance, the venue and the sound and staging it needs. Share your date and budget and we will suggest options that fit." },
+    { q: "Do you arrange entertainment outside Dubai?", a: "Yes. We have offices in Dubai, Sharjah and Abu Dhabi, and arrange entertainment for events across the UAE." },
+];
+
+const FEATURED = PORTFOLIO_ITEMS.filter((p) => p.cat === "Entertainment");
 
 export default function EntertainmentPage() {
-    const FEATURED = FEATURED_LABELS.map((label, i) => ({ t: label, image: ENTERTAINMENT_IMAGES[i] }));
-
     return (
         <>
+            <PageSchema
+                name="Entertainment"
+                path="/entertainment"
+                service={{ type: "Event entertainment booking", description: "Live bands, DJs, dancers, musicians, magicians and performers for corporate events, weddings and private parties across the UAE." }}
+                faqs={FAQS}
+            />
             <PageHero
                 eyebrow="Entertainment"
                 title={<>Live entertainment in <em className="not-italic text-orange-500">Dubai</em></>}
-                intro="The best live entertainment acts in Dubai — dance shows and skilled entertainers for corporate events, weddings, and private parties across the UAE."
+                intro="We book live bands, DJs, dancers, musicians and magicians for corporate events, weddings and private parties across the UAE."
                 hue="deep"
                 image={heroImg}
             />
 
             <ParallaxReveal as="section" className="bg-surface py-28">
                 <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-                    <SeoTags tags={["Entertainment Agency Dubai", "Live Entertainment Dubai", "Corporate Entertainment Dubai", "Event Performers Dubai"]} />
-                </div>
-                <div className="mx-auto max-w-[1400px] px-6 lg:px-12 mt-10">
                     <SectionLabel index="I" label="Categories" />
                     <EditorialHeading className="mt-8 max-w-xl">Live performance for every occasion.</EditorialHeading>
                     <p className="mt-6 max-w-2xl text-muted-foreground leading-relaxed text-base">
-                        We present performers with professionalism, great talent, and passion — experts who bring events to life.
+                        Tell us your theme, venue and audience, and we will suggest performers to suit, along with the sound, lighting and staging they need.
                     </p>
                     <div className="mt-16 grid gap-px bg-border sm:grid-cols-3">
                         {CATEGORIES.map((c) => (
@@ -100,7 +107,6 @@ export default function EntertainmentPage() {
                                 <h3 className="font-display text-2xl lg:text-3xl text-orange-500">{c.t}</h3>
                                 <Hairline className="mt-4 w-10!" />
                                 <p className="mt-4 text-base sm:text-sm text-muted-foreground leading-relaxed flex-grow">{c.c}</p>
-                                <SeoTags className="mt-5" tags={c.tags} compact />
                             </div>
                         ))}
                     </div>
@@ -146,21 +152,23 @@ export default function EntertainmentPage() {
 
             <ParallaxReveal as="section" className="bg-surface py-28">
                 <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-                    <SectionLabel index="V" label="Portfolio" />
+                    <SectionLabel index="IV" label="Portfolio" />
                     <EditorialHeading className="mt-8">Entertainment in action.</EditorialHeading>
                     <div className="mt-16 grid gap-px bg-border sm:grid-cols-3">
                         {FEATURED.map((f) => (
                             <GalleryCard
                                 key={f.t}
                                 src={f.image.src}
-                                alt={f.t}
-                                eyebrow="Entertainment · Dubai"
+                                alt={f.alt}
+                                eyebrow={`Entertainment · ${f.place}`}
                                 title={f.t}
                             />
                         ))}
                     </div>
                 </div>
             </ParallaxReveal>
+
+            <FaqSection index="V" faqs={FAQS} />
 
             <ContactBand />
         </>

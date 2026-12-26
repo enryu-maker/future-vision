@@ -14,43 +14,38 @@ export function AnimatedCounter({
     label: string;
     className?: string;
 }) {
-    const [count, setCount] = useState(0);
-    const [started, setStarted] = useState(false);
+    // Starts at the real value so the server HTML (what crawlers read) is never 0.
+    const [count, setCount] = useState(value);
     const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const el = ref.current;
-        if (!el) return;
+        if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+        let frame = 0;
         const observer = new IntersectionObserver(
             ([entry]) => {
-                if (entry?.isIntersecting) {
-                    setStarted(true);
-                    observer.disconnect();
-                }
+                if (!entry?.isIntersecting) return;
+                observer.disconnect();
+
+                const duration = 1600;
+                const start = performance.now();
+                const tick = (now: number) => {
+                    const progress = Math.min(Math.max((now - start) / duration, 0), 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    setCount(Math.round(value * eased));
+                    if (progress < 1) frame = requestAnimationFrame(tick);
+                };
+                frame = requestAnimationFrame(tick);
             },
             { threshold: 0.35 },
         );
         observer.observe(el);
-        return () => observer.disconnect();
-    }, []);
-
-    useEffect(() => {
-        if (!started) return;
-        const duration = 1600;
-        const start = performance.now();
-        let frame = 0;
-
-        const tick = (now: number) => {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.round(value * eased));
-            if (progress < 1) frame = requestAnimationFrame(tick);
+        return () => {
+            observer.disconnect();
+            cancelAnimationFrame(frame);
         };
-
-        frame = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(frame);
-    }, [started, value]);
+    }, [value]);
 
     return (
         <div
@@ -61,8 +56,7 @@ export function AnimatedCounter({
             )}
         >
             <p className="font-display text-4xl sm:text-5xl font-bold leading-none tracking-tight">
-                {count}
-                {suffix}
+                {`${count.toLocaleString("en-US")}${suffix}`}
             </p>
             <p className="mt-3 text-sm sm:text-base font-medium leading-snug text-white/95">{label}</p>
         </div>

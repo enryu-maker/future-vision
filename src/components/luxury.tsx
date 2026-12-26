@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode, ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils";
@@ -23,15 +24,15 @@ export function Monogram({
       className={cn("inline-flex items-center group shrink-0", className)}
       aria-label="Future Vision — home"
     >
-      <img
-        src={logoUrl.src}
+      <Image
+        src={logoUrl}
+        sizes="(min-width: 640px) 576px, 92vw"
         alt="Future Vision — Events & Weddings"
         className={cn(
           sizes[size],
           "object-contain object-left transition-opacity duration-500 group-hover:opacity-90",
         )}
-        loading="eager"
-        decoding="async"
+        loading={size === "footer" ? "lazy" : "eager"}
       />
     </Link>
   );
@@ -66,7 +67,7 @@ export function GoldButton({
     outline:
       "border border-orange-500/80 text-orange-500 hover:border-orange-500 hover:bg-orange-500/8 shadow-sm",
     solid:
-      "bg-orange-500 text-primary-foreground hover:bg-orange-400 shadow-md shadow-orange-500/20",
+      "bg-orange-500 font-medium text-[#0b0c0e] hover:bg-orange-400 shadow-md shadow-orange-500/20",
     ghost:
       "text-orange-500 hover:text-orange-400 border-b border-orange-500/50 hover:border-orange-500 rounded-none px-0 py-2",
   }[variant];
@@ -176,7 +177,7 @@ export function AbstractBackdrop({
   );
 }
 
-export function ContactBand() {
+export function ContactBand({ city = "Dubai" }: { city?: string }) {
   return (
     <section className="relative isolate overflow-hidden bg-surface py-32 sm:py-40 border-t border-border">
       <AbstractBackdrop hue="warm" />
@@ -184,7 +185,7 @@ export function ContactBand() {
         <ParallaxContent speed={0.08}>
           <Eyebrow className="text-sm! font-bold! sm:text-base!">Get in Touch</Eyebrow>
           <EditorialHeading className="mt-8">
-            <em className="not-italic text-orange-500">Plan your next event in Dubai</em>
+            <em className="not-italic text-orange-500">Plan your next event in {city}</em>
           </EditorialHeading>
           <p className="mx-auto mt-8 max-w-lg text-base sm:text-lg text-muted-foreground leading-relaxed">
             Corporate events, weddings, conferences, exhibitions, product launches, gala dinners, and live entertainment — our team replies within one business day.

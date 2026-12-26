@@ -46,7 +46,7 @@ export function SiteNav() {
             <div className="relative mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-6 py-4 sm:py-5 lg:px-12 lg:py-5 min-h-[4.5rem] sm:min-h-[5rem] lg:min-h-[5.75rem]">
                 <Monogram className="z-10 min-w-0 max-w-[78vw] sm:max-w-none" />
 
-                <nav className="hidden lg:flex items-center gap-6 xl:gap-8 2xl:gap-10">
+                <nav className="hidden xl:flex items-center gap-5 2xl:gap-10">
                     {NAV.slice(0, -1).map((item) => {
                         const isActive = item.href === "/" ? pathname === "/" : pathname === item.href;
                         return (
@@ -65,7 +65,7 @@ export function SiteNav() {
                     })}
                 </nav>
 
-                <div className="hidden lg:flex items-center gap-6 shrink-0">
+                <div className="hidden xl:flex items-center gap-6 shrink-0">
                     <div className="flex flex-col text-right text-xs text-white/75">
                         <a href={`mailto:${SITE.email}`} className="hover:text-orange-500 transition-colors">{SITE.email}</a>
                         <a href={`tel:${PHONES[0].tel}`} className="hover:text-orange-500 transition-colors">{PHONES[0].display}</a>
@@ -75,7 +75,7 @@ export function SiteNav() {
 
                 <button
                     aria-label="Toggle menu"
-                    className="lg:hidden text-white shrink-0 p-1"
+                    className="xl:hidden text-white shrink-0 p-1"
                     onClick={() => setOpen((v) => !v)}
                 >
                     {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
@@ -83,7 +83,7 @@ export function SiteNav() {
             </div>
 
             {open && (
-                <div className="lg:hidden relative border-t border-white/10">
+                <div className="xl:hidden relative border-t border-white/10">
                     <div className="flex flex-col px-6 py-8 gap-5">
                         {NAV.map((item) => {
                             const isActive = item.href === "/" ? pathname === "/" : pathname === item.href;

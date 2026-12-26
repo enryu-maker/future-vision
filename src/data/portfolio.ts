@@ -8,7 +8,6 @@ import wedMandap from "@/assets/portfolio/portfolio-wedding-mandap.png";
 import wedMarbleAisle from "@/assets/portfolio/portfolio-wedding-marble-aisle.png";
 import wedBlushStage from "@/assets/portfolio/portfolio-wedding-blush-stage.png";
 import wedBallroom from "@/assets/portfolio/portfolio-wedding-ballroom.png";
-import entConcert from "@/assets/portfolio/portfolio-entertainment-concert.png";
 import entShowgirls from "@/assets/portfolio/portfolio-entertainment-showgirls.png";
 import entDancers from "@/assets/portfolio/portfolio-entertainment-dancers.png";
 import entMagician from "@/assets/portfolio/portfolio-entertainment-magician.png";
@@ -16,34 +15,21 @@ import entMagician from "@/assets/portfolio/portfolio-entertainment-magician.png
 export type PortfolioCategory = "Corporate" | "Weddings" | "Entertainment";
 
 export const PORTFOLIO_ITEMS = [
-    { t: "Corporate Gala Ballroom", tag: "Gala Dinner Organizer Dubai", place: "Dubai", cat: "Corporate" as const, image: corpGalaBallroom },
-    { t: "Floral Wedding Mandap", tag: "Luxury Wedding Planner Dubai", place: "Dubai", cat: "Weddings" as const, image: wedMandap },
-    { t: "Live Concert Dubai", tag: "Live Entertainment Dubai", place: "Dubai", cat: "Entertainment" as const, image: entConcert },
-    { t: "International Conference", tag: "Conference Organizer Dubai", place: "Abu Dhabi", cat: "Corporate" as const, image: corpConferenceAida },
-    { t: "Marble Aisle Wedding", tag: "Wedding Decoration Dubai", place: "Dubai", cat: "Weddings" as const, image: wedMarbleAisle },
-    { t: "Carnival Showgirls", tag: "Corporate Entertainment Dubai", place: "Dubai", cat: "Entertainment" as const, image: entShowgirls },
-    { t: "Corporate Awards Gala", tag: "Corporate Gala Dinner Dubai", place: "Dubai", cat: "Corporate" as const, image: corpGalaAwards },
-    { t: "Blush Floral Stage", tag: "Wedding Event Management Dubai", place: "Dubai", cat: "Weddings" as const, image: wedBlushStage },
-    { t: "Silver Dance Performers", tag: "Event Performers Dubai", place: "Dubai", cat: "Entertainment" as const, image: entDancers },
-    { t: "Grand Ballroom Wedding", tag: "Destination Wedding Planner Dubai", place: "Dubai", cat: "Weddings" as const, image: wedBallroom },
-    { t: "Emirates NBD Summit", tag: "Corporate Event Management Dubai", place: "Dubai", cat: "Corporate" as const, image: corpEmiratesNbd },
-    { t: "WION Global Summit", tag: "Conference Management Company Dubai", place: "Dubai", cat: "Corporate" as const, image: corpWionSummit },
-    { t: "Live Orchestra Gala", tag: "Corporate Entertainment Dubai", place: "Sharjah", cat: "Corporate" as const, image: corpOrchestra },
+    { t: "Corporate Gala Ballroom", alt: "Ballroom gala dinner with a lit stage, LED screens and set tables", place: "Dubai", cat: "Corporate" as const, image: corpGalaBallroom },
+    { t: "Floral Wedding Mandap", alt: "Round outdoor wedding mandap topped with pink, white and blue flowers", place: "Dubai", cat: "Weddings" as const, image: wedMandap },
+    { t: "International Conference", alt: "Conference delegates facing a wide LED screen in a purple-lit hall", place: "Abu Dhabi", cat: "Corporate" as const, image: corpConferenceAida },
+    { t: "Marble Aisle Wedding", alt: "White wedding aisle lined with flowers leading to a floral stage", place: "Dubai", cat: "Weddings" as const, image: wedMarbleAisle },
+    { t: "Carnival Showgirls", alt: "Four showgirls in red feathered costumes and silver headdresses", place: "Dubai", cat: "Entertainment" as const, image: entShowgirls },
+    { t: "Corporate Awards Gala", alt: "Awards gala ballroom with gold light beams over the stage", place: "Dubai", cat: "Corporate" as const, image: corpGalaAwards },
+    { t: "Blush Floral Stage", alt: "Blush wedding stage with arched panels, pink flowers and a cream sofa", place: "Dubai", cat: "Weddings" as const, image: wedBlushStage },
+    { t: "Silver Dance Performers", alt: "Four dancers in silver costumes at an event entrance", place: "Dubai", cat: "Entertainment" as const, image: entDancers },
+    { t: "Grand Ballroom Wedding", alt: "Ballroom wedding stage with shell-shaped panels and a white walkway", place: "Dubai", cat: "Weddings" as const, image: wedBallroom },
+    { t: "Emirates NBD Summit", alt: "Emirates NBD branded stage with a Dubai skyline screen and rows of chairs", place: "Dubai", cat: "Corporate" as const, image: corpEmiratesNbd },
+    { t: "WION Global Summit", alt: "WION Global Summit 2020 stage with panel chairs and a curved screen", place: "Dubai", cat: "Corporate" as const, image: corpWionSummit },
+    { t: "Live Orchestra Gala", alt: "Orchestra performing on stage in front of a wide LED screen", place: "Sharjah", cat: "Corporate" as const, image: corpOrchestra },
 ] as const;
 
 export const PORTFOLIO_FILTERS = ["All", "Corporate", "Weddings", "Entertainment"] as const;
-
-export const CORPORATE_IMAGES = [
-    corpGalaBallroom,
-    corpConferenceAida,
-    corpGalaAwards,
-    corpEmiratesNbd,
-    corpWionSummit,
-    corpOrchestra,
-] as const;
-
-export const WEDDING_IMAGES = [wedMandap, wedMarbleAisle, wedBlushStage, wedBallroom] as const;
-export const ENTERTAINMENT_IMAGES = [entConcert, entShowgirls, entDancers] as const;
 
 export const SERVICE_HERO_IMAGES = {
     corporate: corpGalaBallroom,

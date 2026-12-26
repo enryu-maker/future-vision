@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Instagram, Mail, Phone } from "lucide-react";
 import { Monogram, Hairline } from "./luxury";
-import { SeoTags } from "./seo-tags";
 import { OFFICES, PHONES, SITE } from "@/data/contact";
 
 export function SiteFooter() {
@@ -12,20 +11,15 @@ export function SiteFooter() {
                     <div className="lg:col-span-5 min-w-0">
                         <Monogram size="footer" className="block w-full max-w-full min-w-0 [&_img]:max-w-full" />
                         <p className="mt-8 max-w-sm text-base sm:text-sm leading-relaxed text-white/75">
-                            {SITE.name} — full-service event management company in Dubai, UAE with offices also Sharjah and Abu Dhabi.
+                            {SITE.name} — full-service event management company in Dubai, UAE, with offices in Sharjah and Abu Dhabi.
                         </p>
-                        <SeoTags
-                            className="mt-4 [&_li]:border-white/20 [&_li]:bg-white/10 [&_li]:text-white/80 [&_li]:text-sm"
-                            compact
-                            tags={["Event Management Company Dubai", "Corporate Event Management Dubai", "Wedding Planner Dubai", "Live Entertainment Dubai"]}
-                        />
                         <p className="mt-6 font-display text-xl sm:text-2xl italic text-orange-500 leading-snug">
                             {SITE.motto}
                         </p>
                     </div>
 
                     <div className="lg:col-span-2 min-w-0">
-                        <h4 className="text-xs font-sans font-normal uppercase tracking-[0.28em] text-orange-400 sm:tracking-[0.32em]">Navigate</h4>
+                        <h3 className="text-xs font-sans font-normal uppercase tracking-[0.28em] text-orange-400 sm:tracking-[0.32em]">Navigate</h3>
                         <ul className="mt-5 space-y-3 text-base sm:text-sm text-white/80">
                             <li><Link href="/" className="hover:text-orange-400 transition-colors">Home</Link></li>
                             <li><Link href="/portfolio" className="hover:text-orange-400 transition-colors">Portfolio</Link></li>
@@ -35,7 +29,7 @@ export function SiteFooter() {
                     </div>
 
                     <div className="lg:col-span-2 min-w-0">
-                        <h4 className="text-xs font-sans font-normal uppercase tracking-[0.28em] text-orange-400 sm:tracking-[0.32em]">Services</h4>
+                        <h3 className="text-xs font-sans font-normal uppercase tracking-[0.28em] text-orange-400 sm:tracking-[0.32em]">Services</h3>
                         <ul className="mt-5 space-y-3 text-base sm:text-sm text-white/80">
                             <li><Link href="/corporate-events" title="Corporate Event Management Dubai" className="hover:text-orange-400 transition-colors">Corporate Events</Link></li>
                             <li><Link href="/weddings" title="Wedding Planner Dubai" className="hover:text-orange-400 transition-colors">Weddings</Link></li>
@@ -44,7 +38,7 @@ export function SiteFooter() {
                     </div>
 
                     <div className="lg:col-span-3 min-w-0">
-                        <h4 className="text-xs font-sans font-normal uppercase tracking-[0.28em] text-orange-400 sm:tracking-[0.32em]">Contact</h4>
+                        <h3 className="text-xs font-sans font-normal uppercase tracking-[0.28em] text-orange-400 sm:tracking-[0.32em]">Contact</h3>
                         <ul className="mt-5 space-y-4 text-base sm:text-sm text-white/80">
                             <li>
                                 <a href={`mailto:${SITE.email}`} className="inline-flex items-start gap-3 hover:text-orange-400 transition-colors break-all">
@@ -66,7 +60,7 @@ export function SiteFooter() {
                         </ul>
                         <div className="mt-8 flex gap-5 text-orange-500">
                             <a
-                                href="https://www.instagram.com/futurevisionwedding?utm_source=qr&igsh=MXZxdWpxem9vbHZsbA=="
+                                href={SITE.instagram}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Instagram"
@@ -88,7 +82,9 @@ export function SiteFooter() {
                 <div className="mt-14 sm:mt-16 grid gap-8 sm:grid-cols-3 border-t border-white/10 pt-10 sm:pt-12">
                     {OFFICES.map((office) => (
                         <div key={office.city}>
-                            <h4 className="text-xs font-sans font-normal uppercase tracking-[0.28em] text-orange-400 sm:tracking-[0.32em]">{office.city} Office</h4>
+                            <h3 className="text-xs font-sans font-normal uppercase tracking-[0.28em] text-orange-400 sm:tracking-[0.32em]">
+                                <Link href={`/${office.slug}`} className="hover:text-white transition-colors">{office.city} Office</Link>
+                            </h3>
                             <p className="mt-4 text-base sm:text-sm text-white/70 leading-relaxed">{office.address}</p>
                         </div>
                     ))}

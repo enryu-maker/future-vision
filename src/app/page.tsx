@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import {
@@ -8,15 +9,12 @@ import {
     Hairline,
     SectionLabel,
 } from "@/components/luxury";
-import { AnimatedCounter } from "@/components/animated-counter";
 import { GalleryCard } from "@/components/gallery-card";
 import { HomeHero } from "@/components/home-hero";
 import { ParallaxReveal } from "@/components/parallax";
-import { SeoTags } from "@/components/seo-tags";
 import { PORTFOLIO_ITEMS, SERVICE_HERO_IMAGES } from "@/data/portfolio";
 import { SITE } from "@/data/contact";
 import { pageMetadata } from "@/data/seo";
-import OrganizationSchema from "@/components/organization-schema";
 
 const corpImg = SERVICE_HERO_IMAGES.corporate;
 const wedImg = SERVICE_HERO_IMAGES.weddings;
@@ -25,7 +23,7 @@ const entImg = SERVICE_HERO_IMAGES.entertainment;
 const homeSeo = pageMetadata({
   title: "Event Management Company & Event Organizers in Dubai UAE",
   description:
-    "Future Vision is an event management company in Dubai UAE offering professional event organizing, planning and event permit support for events across Dubai.",
+    "Future Vision is an event management company in Dubai, UAE, with 20+ years of experience planning corporate events, exhibitions, weddings and entertainment.",
   path: "/",
 });
 
@@ -37,7 +35,6 @@ export const metadata: Metadata = {
   keywords: [
     "Event Management Company in Dubai",
     "Event Organizers in Dubai UAE",
-    "Event Permit Dubai UAE",
   ],
   alternates: {
     ...homeSeo.alternates,
@@ -54,24 +51,24 @@ const SERVICES = [
         title: "Corporate Events",
         to: "/corporate-events",
         image: corpImg,
-        copy: "Conferences, product launches, gala dinners, exhibitions, team building, and annual corporate celebrations across Dubai and the UAE.",
-        tags: ["Corporate Event Management Dubai", "Conference Organizer Dubai", "Product Launch Event Agency Dubai", "Exhibition Management Company Dubai", "Gala Dinner Organizer Dubai"],
+        alt: "Ballroom gala dinner with a lit stage and LED screens",
+        copy: "Conferences, product launches, gala dinners, exhibitions and team building, planned around your goals and produced from first brief to final guest departure.",
     },
     {
         n: "02",
         title: "Weddings",
         to: "/weddings",
         image: wedImg,
-        copy: "Arabic, Indian, and Western weddings with full planning, stage décor, mandap, fresh flowers, and destination celebrations.",
-        tags: ["Wedding Planner Dubai", "Luxury Wedding Planner Dubai", "Indian Wedding Planner Dubai", "Wedding Decoration Dubai", "Destination Wedding Planner Dubai"],
+        alt: "White wedding aisle lined with flowers leading to a floral stage",
+        copy: "Arabic, Indian and Western celebrations, with stage décor, floral mandaps, lighting and guest logistics handled by one team.",
     },
     {
         n: "03",
         title: "Entertainment",
         to: "/entertainment",
         image: entImg,
-        copy: "Dance shows, live bands, DJs, musicians, magicians, and performers for corporate events, weddings, and private parties.",
-        tags: ["Entertainment Agency Dubai", "Live Entertainment Dubai", "Corporate Entertainment Dubai", "Event Performers Dubai", "Artist Management Company Dubai"],
+        alt: "Four dancers in silver costumes at an event entrance",
+        copy: "Live bands, DJs, musicians, dance shows and magicians, matched to your audience, venue and occasion.",
     },
 ] as const;
 
@@ -88,25 +85,17 @@ const WHY_CHOOSE = [
 ] as const;
 
 const EVENT_TYPES = [
-    { n: "01", title: "Conferences", body: "Multi-day conferences, seminars, and business meetings with full AV, staging, and guest management.", tags: ["Conference Organizer Dubai", "Conference Management Company Dubai", "MICE Events Dubai"] },
-    { n: "02", title: "Exhibitions", body: "Custom exhibition stands, trade shows, and branded environments for expos across Dubai.", tags: ["Exhibition Management Company Dubai", "Trade Show Organizer Dubai", "Exhibition Stand Contractor Dubai"] },
-    { n: "03", title: "Product Launches", body: "Brand activations, experiential marketing, and launch events that make your product unforgettable.", tags: ["Product Launch Event Agency Dubai", "Brand Activation Agency Dubai", "Experiential Marketing Agency Dubai"] },
-    { n: "04", title: "Gala Dinners", body: "Annual galas, award ceremonies, and VIP evenings with luxury production and entertainment.", tags: ["Gala Dinner Organizer Dubai", "Corporate Gala Dinner Dubai", "Award Ceremony Organizer Dubai"] },
+    { n: "01", title: "Conferences", body: "Multi-day conferences, seminars, and business meetings with full AV, staging, and guest management." },
+    { n: "02", title: "Exhibitions", body: "Custom exhibition stands, trade shows, and branded environments for expos across Dubai." },
+    { n: "03", title: "Product Launches", body: "Brand activations, experiential marketing, and launch events that make your product unforgettable." },
+    { n: "04", title: "Gala Dinners", body: "Annual galas, award ceremonies, and VIP evenings with luxury production and entertainment." },
 ];
-
-const STATS = [
-    { value: 20, suffix: "+", label: "Years Experience" },
-    { value: 1000, suffix: "+", label: "Successful Events" },
-    { value: 500, suffix: "+", label: "Happy Clients" },
-    { value: 100, suffix: "%", label: "Client Satisfaction" },
-] as const;
 
 const PORTFOLIO = PORTFOLIO_ITEMS.slice(0, 6);
 
 export default function Home() {
     return (
         <>
-            <OrganizationSchema />
             <HomeHero images={[corpImg.src, wedImg.src, entImg.src]} />
 
             <ParallaxReveal as="section" className="relative bg-background py-24 sm:py-32">
@@ -120,17 +109,14 @@ export default function Home() {
                     </div>
                     <div className="lg:col-span-6 lg:col-start-7 space-y-6 text-muted-foreground leading-[1.85] text-base sm:text-lg">
                         <p>
-                            Future Vision Events is one of the UAE&apos;s leading event management companies, dedicated to creating memorable experiences through innovative planning, flawless execution, and exceptional customer service.
+                            Future Vision Events is a full-service event management company with offices in Dubai, Sharjah and Abu Dhabi. For over 20 years we have planned and produced corporate events, exhibitions, weddings and live entertainment across the UAE.
                         </p>
                         <p>
-                            From intimate celebrations to large-scale corporate events, our experienced team manages every detail with precision and creativity. Our commitment to quality, reliability, and customer satisfaction has earned us the trust of clients across the UAE.
+                            Whether you are hosting a conference in Abu Dhabi, a product launch in Dubai or a family wedding in Sharjah, our team handles the logistics so you can focus on your guests.
                         </p>
                         <p>
-                            Whether it is a corporate conference, product launch, exhibition, wedding, gala dinner, or entertainment event, we transform every vision into reality.
+                            We work with you from the first concept and venue selection through staging, sound, lighting and décor to running the event on the day.
                         </p>
-                        <SeoTags
-                            tags={["Event Management Agency UAE", "Event Production Company Dubai", "Luxury Event Planner Dubai", "Event Management Services Dubai"]}
-                        />
                         <p className="font-display text-2xl sm:text-3xl italic text-orange-500 pt-2">
                             {SITE.motto}
                         </p>
@@ -164,7 +150,7 @@ export default function Home() {
                         <div className="max-w-2xl">
                             <SectionLabel label="Services" />
                             <EditorialHeading className="mt-8 text-[clamp(2rem,4vw,3.25rem)]">
-                                Wedding Planners in Dubai, U.A.E
+                                Event and wedding planning services in Dubai, UAE
                             </EditorialHeading>
                         </div>
                         <GoldButton to="/portfolio" variant="solid" className="shrink-0">
@@ -181,10 +167,12 @@ export default function Home() {
                                 className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition-all duration-500 hover:border-orange-500/40 hover:shadow-md"
                             >
                                 <div className="relative aspect-4/3 overflow-hidden bg-background">
-                                    <img
-                                        src={s.image.src}
-                                        alt={s.title}
-                                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                    <Image
+                                        src={s.image}
+                                        alt={s.alt}
+                                        fill
+                                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
                                 </div>
@@ -201,7 +189,6 @@ export default function Home() {
                                         </span>
                                     </div>
                                     <p className="text-base text-muted-foreground leading-relaxed">{s.copy}</p>
-                                    <SeoTags tags={s.tags} compact />
                                 </div>
                             </Link>
                         ))}
@@ -216,17 +203,6 @@ export default function Home() {
                         What we specialise in.
                     </EditorialHeading>
 
-                    <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        {STATS.map((stat) => (
-                            <AnimatedCounter
-                                key={stat.label}
-                                value={stat.value}
-                                suffix={stat.suffix}
-                                label={stat.label}
-                            />
-                        ))}
-                    </div>
-
                     <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
                         {EVENT_TYPES.map((p) => (
                             <div key={p.n} className="bg-background border border-border rounded-xl p-8 lg:p-10 flex flex-col shadow-sm">
@@ -234,7 +210,6 @@ export default function Home() {
                                 <Hairline className="mt-6 w-12!" />
                                 <h3 className="mt-6 font-display text-2xl lg:text-3xl font-bold text-orange-500 leading-tight">{p.title}</h3>
                                 <p className="mt-4 text-base sm:text-sm text-muted-foreground leading-relaxed flex-grow">{p.body}</p>
-                                <SeoTags className="mt-6" tags={p.tags} compact />
                             </div>
                         ))}
                     </div>
@@ -247,7 +222,7 @@ export default function Home() {
                         <div className="max-w-2xl">
                             <SectionLabel label="Portfolio" />
                             <EditorialHeading className="mt-8 text-[clamp(2rem,4vw,3.25rem)]">
-                                Recent work in Dubai.
+                                Recent work across the UAE.
                             </EditorialHeading>
                         </div>
                         <div className="flex flex-wrap gap-3">
@@ -268,8 +243,8 @@ export default function Home() {
                             <GalleryCard
                                 key={p.t}
                                 src={p.image.src}
-                                alt={`${p.t} — ${p.tag}`}
-                                eyebrow={p.tag}
+                                alt={p.alt}
+                                eyebrow={p.cat}
                                 title={p.t}
                                 subtitle={p.place}
                             />
@@ -278,26 +253,6 @@ export default function Home() {
 
                     <div className="mt-16 flex justify-center">
                         <GoldButton to="/portfolio" variant="solid">View Full Portfolio</GoldButton>
-                    </div>
-                </div>
-            </ParallaxReveal>
-
-            <ParallaxReveal as="section" className="relative bg-surface py-24 sm:py-32" delay={200}>
-                <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-                    <SectionLabel label="Why Future Vision" />
-                    <EditorialHeading className="mt-8 max-w-2xl text-[clamp(2rem,4vw,3.25rem)]">
-                        Trusted results across the UAE.
-                    </EditorialHeading>
-
-                    <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                        {STATS.map((stat) => (
-                            <AnimatedCounter
-                                key={`why-${stat.label}`}
-                                value={stat.value}
-                                suffix={stat.suffix}
-                                label={stat.label}
-                            />
-                        ))}
                     </div>
                 </div>
             </ParallaxReveal>

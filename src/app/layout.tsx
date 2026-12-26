@@ -8,7 +8,7 @@ import { StructuredData } from "@/components/structured-data";
 import { Toaster } from "@/components/ui/sonner";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { SITE } from "@/data/contact";
-import { DEFAULT_DESCRIPTION, UAE_KEYWORDS } from "@/data/seo";
+import { DEFAULT_DESCRIPTION } from "@/data/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.shortName}`,
   },
   description: DEFAULT_DESCRIPTION,
-  keywords: [...UAE_KEYWORDS],
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   publisher: SITE.name,

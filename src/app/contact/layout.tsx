@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/structured-data";
 import { pageMetadata } from "@/data/seo";
 
 const contactSeo = pageMetadata({
-  title: "Contact Event Planner Dubai | Event Management Company Dubai",
+  title: "Contact Our Event Planners in Dubai, UAE",
   description:
-    "Contact the Best Event Management Company in Dubai — Future Vision. Call +971-56-9401230. Corporate Event Management Dubai, Wedding Planner Dubai, Conference Organizer Dubai, Exhibition Management Company Dubai. Offices in Dubai, Sharjah & Abu Dhabi.",
+    "Contact Future Vision Events to plan your corporate event, wedding or exhibition. Call +971-56-9401230 or visit our offices in Dubai, Sharjah and Abu Dhabi.",
   path: "/contact",
 });
 
@@ -24,5 +25,10 @@ export default function ContactLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <PageSchema name="Contact" path="/contact" />
+      {children}
+    </>
+  );
 }

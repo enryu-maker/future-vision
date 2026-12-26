@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 
@@ -75,20 +76,26 @@ export function ParallaxImage({
 
     return (
         <div ref={ref as RefObject<HTMLDivElement>} className={cn("absolute inset-0 overflow-hidden", className)}>
-            <img
-                src={src}
-                alt={alt}
-                aria-hidden={!alt}
-                loading="eager"
-                className={cn(
-                    "absolute left-0 top-[-10%] h-[120%] w-full object-cover will-change-transform",
-                    imageClassName,
-                )}
+            <div
+                className="absolute inset-x-0 will-change-transform"
                 style={{
+                    top: "-10%",
+                    height: "120%",
                     transform: `translate3d(0, ${offset}px, 0) scale(${scale})`,
                     opacity,
                 }}
-            />
+            >
+                <Image
+                    src={src}
+                    alt={alt}
+                    aria-hidden={!alt}
+                    fill
+                    loading="eager"
+                    fetchPriority="high"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className={cn("object-cover", imageClassName)}
+                />
+            </div>
         </div>
     );
 }
@@ -183,13 +190,18 @@ export function ParallaxCardImage({
 
     return (
         <div ref={ref as RefObject<HTMLDivElement>} className={cn("absolute inset-0 overflow-hidden", className)}>
-            <img
-                src={src}
-                alt={alt}
-                loading="lazy"
-                className="absolute left-0 top-[-8%] h-[116%] w-full object-cover will-change-transform transition-transform duration-1400 ease-out group-hover:scale-[1.05]"
-                style={{ transform: `translate3d(0, ${offset}px, 0)` }}
-            />
+            <div
+                className="absolute inset-x-0 will-change-transform transition-transform duration-1400 ease-out group-hover:scale-[1.05]"
+                style={{ top: "-8%", height: "116%", transform: `translate3d(0, ${offset}px, 0)` }}
+            >
+                <Image
+                    src={src}
+                    alt={alt}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                />
+            </div>
         </div>
     );
 }

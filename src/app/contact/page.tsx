@@ -1,10 +1,11 @@
 "use client"
 
+import Link from "next/link";
 import { useState, type ReactNode, type FormEvent } from "react";
 import { Mail, Phone, MapPin, Globe } from "lucide-react";
 import { EditorialHeading, Hairline, SectionLabel } from "@/components/luxury";
 import { ParallaxReveal } from "@/components/parallax";
-import { SeoTags } from "@/components/seo-tags";
+import { OfficeMap } from "@/components/office-map";
 import { PageHero } from "@/components/page-hero";
 import { toast } from "sonner";
 import contactHero from "@/assets/contact-hero.jpg";
@@ -64,13 +65,7 @@ export default function ContactPage() {
             />
 
             <ParallaxReveal as="section" className="bg-background pb-32">
-                <div className="mx-auto max-w-[1400px] px-6 lg:px-12 pt-4">
-                    <SeoTags
-                        compact
-                        tags={["Event Management Company Dubai", "Corporate Event Management Dubai", "Wedding Planner Dubai", "Conference Organizer Dubai", "Live Entertainment Dubai"]}
-                    />
-                </div>
-                <div className="mx-auto grid max-w-[1400px] gap-20 px-6 lg:grid-cols-12 lg:px-12 mt-12">
+                <div className="mx-auto grid max-w-[1400px] gap-20 px-6 pt-16 lg:grid-cols-12 lg:px-12">
                     <aside className="lg:col-span-4 space-y-12">
                         <div>
                             <SectionLabel label="Contact" />
@@ -103,7 +98,7 @@ export default function ContactPage() {
                                 <div key={office.city} className="flex items-start gap-4 text-sm">
                                     <MapPin className="h-4 w-4 mt-1 text-orange-500 shrink-0" strokeWidth={1.25} />
                                     <div>
-                                        <p className="text-cream font-medium">{office.city} Office</p>
+                                        <Link href={`/${office.slug}`} className="text-cream font-medium hover:text-orange-500 transition-colors">{office.city} Office</Link>
                                         <p className="mt-1 text-muted-foreground leading-relaxed">{office.address}</p>
                                     </div>
                                 </div>
@@ -136,12 +131,15 @@ export default function ContactPage() {
                             <button
                                 type="submit"
                                 disabled={pending}
-                                className="inline-flex items-center justify-center gap-3 bg-orange-500 px-8 py-4 text-[0.72rem] uppercase tracking-[0.28em] text-background transition-all duration-500 hover:bg-orange-400 disabled:opacity-60"
+                                className="inline-flex items-center justify-center gap-3 bg-orange-500 px-8 py-4 text-[0.72rem] uppercase tracking-[0.28em] font-medium text-[#0b0c0e] transition-all duration-500 hover:bg-orange-400 disabled:opacity-60"
                             >
                                 {pending ? "Sending…" : "Send Enquiry"}
                             </button>
                         </div>
                     </form>
+                </div>
+                <div className="mx-auto mt-20 max-w-[1400px] px-6 lg:px-12">
+                    <OfficeMap office={OFFICES[0]} />
                 </div>
             </ParallaxReveal>
         </>

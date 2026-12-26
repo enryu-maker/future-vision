@@ -1,19 +1,27 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Check } from "lucide-react";
+import { Award, Building2, CalendarCheck, Users } from "lucide-react";
 import { GoldButton, Monogram } from "./luxury";
 import { ParallaxContent } from "./parallax";
 
 const HIGHLIGHTS = [
-    "20+ Years of Experience",
-    "1000+ Successful Events",
-    "Trusted Across the UAE",
-    "Professional Event Management Team",
+    { icon: Award, value: "20+", label: "Years of Experience" },
+    { icon: CalendarCheck, value: "1,000+", label: "Successful Events" },
+    { icon: Users, value: "500+", label: "Happy Clients" },
+    { icon: Building2, value: "3", label: "Offices in the UAE" },
 ] as const;
 
 export function HomeHero({ images }: { images: string[] }) {
     const [active, setActive] = useState(0);
+    // Only the first photo loads with the page; the rest wait so they do not slow it down.
+    const [loadRest, setLoadRest] = useState(false);
+
+    useEffect(() => {
+        const id = window.setTimeout(() => setLoadRest(true), 2000);
+        return () => window.clearTimeout(id);
+    }, []);
 
     useEffect(() => {
         if (images.length < 2) return;
@@ -24,6 +32,7 @@ export function HomeHero({ images }: { images: string[] }) {
     }, [images.length]);
 
     return (
+        <>
         <section className="relative isolate flex min-h-[92svh] items-center justify-center overflow-hidden bg-[#0b0c0e]">
             {images.map((src, i) => (
                 <div
@@ -32,11 +41,9 @@ export function HomeHero({ images }: { images: string[] }) {
                     style={{ opacity: i === active ? 1 : 0 }}
                     aria-hidden={i !== active}
                 >
-                    <img
-                        src={src}
-                        alt=""
-                        className="absolute inset-0 h-full w-full object-cover scale-105"
-                    />
+                    {(i === 0 || loadRest) && (
+                        <Image src={src} alt="" fill loading="eager" fetchPriority={i === 0 ? "high" : "low"} sizes="100vw" className="object-cover scale-105" />
+                    )}
                 </div>
             ))}
 
@@ -63,13 +70,13 @@ export function HomeHero({ images }: { images: string[] }) {
                 <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
                     <Monogram size="hero" className="[&_img]:object-center" />
 
-                    <h1 className="mt-8 font-display font-bold leading-[1.08] tracking-[-0.02em] text-[clamp(1.85rem,4.8vw,3.75rem)] text-white">
-                        We are one of the{" "}
-                        <span className="text-orange-500">BEST</span> Event Management company in Dubai, Elegant Wedding Planners in Dubai, U.A.E.
+                    <h1 className="mt-8 text-balance font-display font-bold leading-[1.08] tracking-[-0.02em] text-[clamp(1.85rem,4.8vw,3.75rem)] text-white">
+                        Full-Service Event Management &amp; Luxury Wedding Planners in{" "}
+                        <span className="text-orange-500">Dubai, UAE</span>
                     </h1>
 
                     <p className="mt-6 max-w-3xl text-base leading-relaxed text-white/88 sm:text-lg">
-                        For over 20 years, Future Vision Events has been delivering world-class corporate events, exhibitions, weddings, gala dinners, product launches, and entertainment experiences with creativity, precision, and excellence.
+                        For over 20 years, Future Vision Events has delivered corporate conferences, exhibitions, weddings, gala dinners and live entertainment across the UAE. From first concept to on-site production, one team manages it all.
                     </p>
 
                     <div className="mt-8 flex flex-wrap justify-center gap-4">
@@ -84,20 +91,23 @@ export function HomeHero({ images }: { images: string[] }) {
                             Contact Us
                         </GoldButton>
                     </div>
-
-                    <ul className="mt-10 flex flex-wrap justify-center gap-3">
-                        {HIGHLIGHTS.map((item) => (
-                            <li
-                                key={item}
-                                className="inline-flex items-center gap-2 rounded-md bg-orange-500 px-4 py-2.5 text-sm font-medium text-white shadow-md shadow-orange-500/25 sm:text-[0.95rem]"
-                            >
-                                <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} />
-                                {item}
-                            </li>
-                        ))}
-                    </ul>
                 </div>
             </ParallaxContent>
         </section>
+
+        <section aria-label="Future Vision in numbers" className="bg-[#0a0a0a] py-12 lg:py-20">
+            <ul className="mx-auto grid max-w-[1400px] grid-cols-2 gap-x-4 gap-y-10 px-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15 lg:px-12">
+                {HIGHLIGHTS.map(({ icon: Icon, value, label }) => (
+                    <li key={label} className="flex items-start gap-3 sm:justify-center sm:gap-5 lg:px-4 lg:py-4">
+                        <Icon className="h-8 w-8 shrink-0 text-orange-500 sm:h-11 sm:w-11" strokeWidth={1.75} aria-hidden />
+                        <div>
+                            <p className="text-3xl font-bold leading-none tracking-tight text-orange-500 sm:text-5xl">{value}</p>
+                            <p className="mt-2 text-xs font-semibold uppercase leading-snug tracking-wide text-white/65 sm:text-sm">{label}</p>
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </section>
+        </>
     );
 }

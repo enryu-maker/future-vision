@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import { PageSchema } from "@/components/structured-data";
 import { pageMetadata } from "@/data/seo";
 
 export const metadata: Metadata = pageMetadata({
-    title: "Event Portfolio Dubai | Exhibition and Event Management Company Dubai",
+    title: "Event & Wedding Portfolio in the UAE",
     description:
-        "Event Portfolio Dubai — Corporate Event Management Dubai, Wedding Planner Dubai, Product Launch Event Management Dubai, Exhibition Stand Contractor Dubai, Indian Wedding Planner Dubai, and Live Entertainment Dubai by Future Vision.",
+        "See recent corporate conferences, gala dinners, weddings and live entertainment produced by Future Vision Events in Dubai, Sharjah and Abu Dhabi.",
     path: "/portfolio",
 });
 
 export default function PortfolioLayout({ children }: { children: React.ReactNode }) {
-    return children;
+    return (
+        <>
+            <PageSchema name="Portfolio" path="/portfolio" />
+            {children}
+        </>
+    );
 }
