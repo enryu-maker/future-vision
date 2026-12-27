@@ -8,6 +8,7 @@ import { ParallaxReveal } from "@/components/parallax";
 import { OfficeMap } from "@/components/office-map";
 import { PageHero } from "@/components/page-hero";
 import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
 import contactHero from "@/assets/contact-hero.jpg";
 import { OFFICES, PHONES, SITE } from "@/data/contact";
 
@@ -25,7 +26,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 }
 
 const inputCls =
-    "w-full bg-transparent border-b border-border py-3 text-cream placeholder:text-muted-foreground/60 focus:outline-none focus:border-orange-500 transition-colors font-sans text-base";
+    "w-full bg-transparent border-b border-border py-3 text-cream placeholder:text-muted-foreground focus:outline-none focus:border-orange-500 transition-colors font-sans text-base";
 
 export default function ContactPage() {
     const [pending, setPending] = useState(false);
@@ -41,6 +42,7 @@ export default function ContactPage() {
             });
             if (response.ok) {
                 form.reset();
+                window.gtag?.("event", "generate_lead");
                 toast.success("Your enquiry has been received. We will reply within one business day.");
             } else {
                 const data = await response.json().catch(() => null);
@@ -86,7 +88,7 @@ export default function ContactPage() {
                             ))}
                             <div className="flex items-start gap-4">
                                 <Globe className="h-4 w-4 mt-1 text-orange-500 shrink-0" strokeWidth={1.25} />
-                                <a href={SITE.url} className="text-cream hover:text-orange-500 transition-colors">{SITE.url}</a>
+                                <Link href="/" className="text-cream hover:text-orange-500 transition-colors">Visit the Future Vision homepage</Link>
                             </div>
                         </div>
 
@@ -113,7 +115,7 @@ export default function ContactPage() {
                             <Field label="Email"><input required name="email" type="email" className={inputCls} /></Field>
                             <Field label="Phone"><input name="phone" type="tel" className={inputCls} placeholder="+971 50 000 0000" /></Field>
                             <Field label="Event Date">
-                                <input name="date" type="date" className={inputCls + " scheme-dark"} />
+                                <input name="date" type="date" className={inputCls} />
                             </Field>
                             <Field label="Event Type">
                                 <select name="type" className={inputCls} defaultValue="">
@@ -142,6 +144,7 @@ export default function ContactPage() {
                     <OfficeMap office={OFFICES[0]} />
                 </div>
             </ParallaxReveal>
+            <Toaster />
         </>
     );
 }

@@ -6,12 +6,12 @@ import type { OfficeSlug } from "./contact";
 export const CITIES = {
     dubai: {
         // Office-focused on purpose, so this page does not compete with the homepage.
-        title: "Event & Wedding Planners in Oud Metha, Dubai",
+        title: "Event & Wedding Planners in Dubai",
         description:
-            "Visit the Future Vision Events office in Oud Metha, Dubai. We plan corporate events, exhibitions, weddings and live entertainment across the city.",
-        h1: "Event and wedding planners in Oud Metha, Dubai",
+            "Visit the Future Vision Events office in Dubai. We plan corporate events, exhibitions, weddings and live entertainment across the city.",
+        h1: "Event and wedding planners in Dubai",
         image: galaImg,
-        intro: "Our Dubai office is in Oud Metha, close to Downtown Dubai, DIFC and the Dubai World Trade Centre. From here we plan and produce corporate events, weddings, exhibitions and live entertainment across the city.",
+        intro: "Our Dubai office is close to Downtown Dubai, DIFC and the Dubai World Trade Centre. From here we plan and produce corporate events, weddings, exhibitions and live entertainment across the city.",
         services: [
             { t: "Corporate Events & Conferences", c: "Conferences, annual gala dinners, product launches and brand activations across Downtown Dubai, DIFC and Dubai Marina.", href: "/corporate-events" },
             { t: "Indian, Arabic & Western Weddings", c: "Wedding planning, floral mandaps, stage décor and guest logistics for ballrooms, beach resorts and desert venues.", href: "/weddings" },
@@ -30,7 +30,7 @@ export const CITIES = {
             "The busiest period runs from about October to April, when the weather suits outdoor events and the exhibition calendar is full. If your date falls in those months, book the venue first and let the design follow.",
         ],
         faqs: [
-            { q: "Where is Future Vision Events located in Dubai?", a: "Our Dubai office is in the Oud Metha Building, Oud Metha, near Lamcy Plaza. Call us before you visit so the right planner is there to meet you." },
+            { q: "Where is Future Vision Events located in Dubai?", a: "Our Dubai office is near Lamcy Plaza. Call us before you visit so the right planner is there to meet you." },
             { q: "Do you build exhibition stands in Dubai?", a: "Yes. We produce custom stands and branded environments for trade shows, including staging, sound, lighting and on-site management." },
             { q: "What types of weddings do you plan in Dubai?", a: "We plan Indian, Arabic and Western weddings, covering stage décor, mandaps, fresh flowers, entertainment and airport transfers for guests." },
         ],

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 
@@ -53,51 +52,6 @@ function useParallax(speed = 0.35) {
     }, [speed, reduced]);
 
     return { ref, offset: reduced ? 0 : offset };
-}
-
-export function ParallaxImage({
-    src,
-    alt = "",
-    className,
-    imageClassName,
-    speed = 0.35,
-    scale = 1.15,
-    opacity = 1,
-}: {
-    src: string;
-    alt?: string;
-    className?: string;
-    imageClassName?: string;
-    speed?: number;
-    scale?: number;
-    opacity?: number;
-}) {
-    const { ref, offset } = useParallax(speed);
-
-    return (
-        <div ref={ref as RefObject<HTMLDivElement>} className={cn("absolute inset-0 overflow-hidden", className)}>
-            <div
-                className="absolute inset-x-0 will-change-transform"
-                style={{
-                    top: "-10%",
-                    height: "120%",
-                    transform: `translate3d(0, ${offset}px, 0) scale(${scale})`,
-                    opacity,
-                }}
-            >
-                <Image
-                    src={src}
-                    alt={alt}
-                    aria-hidden={!alt}
-                    fill
-                    loading="eager"
-                    fetchPriority="high"
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className={cn("object-cover", imageClassName)}
-                />
-            </div>
-        </div>
-    );
 }
 
 export function ParallaxContent({
@@ -166,42 +120,13 @@ export function ParallaxReveal({
             className={cn(
                 "transition-all duration-1000 ease-out motion-reduce:transition-none",
                 visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12 motion-reduce:opacity-100 motion-reduce:translate-y-0",
+                // The italic font is a separate file: hold it back until a section is on screen.
+                !visible && "[&_.italic]:not-italic",
                 className,
             )}
             style={{ transitionDelay: `${delay}ms` }}
         >
             {children}
         </Tag>
-    );
-}
-
-export function ParallaxCardImage({
-    src,
-    alt,
-    className,
-    speed = 0.2,
-}: {
-    src: string;
-    alt: string;
-    className?: string;
-    speed?: number;
-}) {
-    const { ref, offset } = useParallax(speed);
-
-    return (
-        <div ref={ref as RefObject<HTMLDivElement>} className={cn("absolute inset-0 overflow-hidden", className)}>
-            <div
-                className="absolute inset-x-0 will-change-transform transition-transform duration-1400 ease-out group-hover:scale-[1.05]"
-                style={{ top: "-8%", height: "116%", transform: `translate3d(0, ${offset}px, 0)` }}
-            >
-                <Image
-                    src={src}
-                    alt={alt}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                />
-            </div>
-        </div>
     );
 }

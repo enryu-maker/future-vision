@@ -66,6 +66,24 @@
     --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
+/*
+ * Orange text only (backgrounds and borders keep the brand orange).
+ * Brand orange is 2.8:1 on our light backgrounds; these pass WCAG AA (4.5:1).
+ * Dark areas (.brand-panel, .on-dark) switch back to the brand orange.
+ */
+@theme {
+    --text-color-orange-500: #c2410c;
+    --text-color-orange-400: #9a3412;
+}
+
+@layer base {
+    .brand-panel,
+    .on-dark {
+        --text-color-orange-500: var(--color-orange-500);
+        --text-color-orange-400: var(--color-orange-400);
+    }
+}
+
 :root {
     --radius: 0.75rem;
     /* Future Vision — modern light editorial */
@@ -192,7 +210,7 @@
     font-weight: 400;
     letter-spacing: 0.32em;
     text-transform: uppercase;
-    color: oklch(0.705 0.213 47.604);
+    color: var(--text-color-orange-500);
 }
 
 @utility hairline {

@@ -1,3 +1,10 @@
+import type { StaticImageData } from "next/image";
+
+/*
+ * To add an event: put its photos in src/assets/portfolio, add an item with a `slug`
+ * to portfolio.ts, then add its details here under the same slug. The page, sitemap,
+ * gallery links and branch page update by themselves.
+ */
 type EventPage = {
     title: string;
     description: string;
@@ -7,6 +14,8 @@ type EventPage = {
     facts: readonly (readonly [label: string, value: string])[];
     story: readonly string[];
     tip: string;
+    /** More photos of the same event, shown below the text. */
+    photos?: readonly { image: StaticImageData; alt: string }[];
 };
 
 /** Keyed by the `slug` in portfolio.ts. */

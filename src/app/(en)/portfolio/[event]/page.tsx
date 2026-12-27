@@ -91,6 +91,13 @@ export default async function EventPage({ params }: Props) {
                             </div>
                         </div>
                     </div>
+                    {content.photos && (
+                        <div className="mt-16 grid items-start gap-5 sm:grid-cols-2">
+                            {content.photos.map((photo) => (
+                                <Image key={photo.image.src} src={photo.image} alt={photo.alt} sizes="(min-width: 640px) 50vw, 100vw" className="h-auto w-full rounded-xl" />
+                            ))}
+                        </div>
+                    )}
                 </div>
             </ParallaxReveal>
 

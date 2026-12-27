@@ -33,7 +33,7 @@ export function HomeHero({ images }: { images: string[] }) {
 
     return (
         <>
-        <section className="relative isolate flex min-h-[92svh] items-center justify-center overflow-hidden bg-[#0b0c0e]">
+        <section className="on-dark relative isolate flex min-h-[92svh] items-center justify-center overflow-hidden bg-[#0b0c0e]">
             {images.map((src, i) => (
                 <div
                     key={src}
@@ -86,7 +86,7 @@ export function HomeHero({ images }: { images: string[] }) {
                         <GoldButton
                             to="/contact"
                             variant="outline"
-                            className="border-white! text-white! hover:border-orange-500! hover:bg-orange-500! hover:text-white!"
+                            className="border-white! text-white! hover:border-orange-500! hover:bg-orange-500! hover:text-[#0b0c0e]!"
                         >
                             Contact Us
                         </GoldButton>
@@ -95,7 +95,7 @@ export function HomeHero({ images }: { images: string[] }) {
             </ParallaxContent>
         </section>
 
-        <section aria-label="Future Vision in numbers" className="bg-[#0a0a0a] py-12 lg:py-20">
+        <section aria-label="Future Vision in numbers" className="on-dark bg-[#0a0a0a] py-12 lg:py-20">
             <ul className="mx-auto grid max-w-[1400px] grid-cols-2 gap-x-4 gap-y-10 px-6 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15 lg:px-12">
                 {HIGHLIGHTS.map(({ icon: Icon, value, label }) => (
                     <li key={label} className="flex items-start gap-3 sm:justify-center sm:gap-5 lg:px-4 lg:py-4">

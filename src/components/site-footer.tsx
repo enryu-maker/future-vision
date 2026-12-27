@@ -5,7 +5,7 @@ import { OFFICES, PHONES, SITE } from "@/data/contact";
 
 export function SiteFooter() {
     return (
-        <footer className="brand-panel grain text-white/85 border-t border-white/10">
+        <footer className="[content-visibility:auto] [contain-intrinsic-size:auto_1000px] brand-panel grain text-white/85 border-t border-white/10">
             <div className="relative mx-auto max-w-[1400px] px-6 lg:px-12 pt-20 pb-12 sm:pt-24">
                 <div className="grid gap-12 sm:gap-16 lg:grid-cols-12 lg:gap-x-10">
                     <div className="lg:col-span-5 min-w-0">
@@ -55,7 +55,7 @@ export function SiteFooter() {
                                 </li>
                             ))}
                             <li>
-                                <a href={SITE.url} className="hover:text-orange-400 transition-colors">{SITE.url.replace("https://", "")}</a>
+                                <Link href="/" className="hover:text-orange-400 transition-colors">Future Vision homepage</Link>
                             </li>
                         </ul>
                         <div className="mt-8 flex gap-5 text-orange-500">

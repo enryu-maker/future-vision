@@ -172,7 +172,7 @@ export default function Home() {
                                 <div className="flex flex-1 flex-col gap-4 p-6 sm:p-8">
                                     <div className="flex items-start justify-between gap-3">
                                         <div>
-                                            <span className="font-display text-lg text-orange-500/80">{s.n}</span>
+                                            <span className="font-display text-lg text-orange-500">{s.n}</span>
                                             <h2 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-cream leading-tight group-hover:text-orange-500 transition-colors">
                                                 {s.title}
                                             </h2>

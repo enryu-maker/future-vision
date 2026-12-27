@@ -5,7 +5,6 @@ import { GoogleAnalytics } from "@/components/google-analytics";
 import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { StructuredData } from "@/components/structured-data";
-import { Toaster } from "@/components/ui/sonner";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { SITE } from "@/data/contact";
 import { DEFAULT_DESCRIPTION } from "@/data/seo";
@@ -18,8 +17,16 @@ const inter = Inter({
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
   variable: "--font-serif",
+});
+
+// Italics only appear further down the page, so they are not preloaded.
+const cormorantItalic = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: "italic",
+  preload: false,
+  variable: "--font-serif-italic",
 });
 
 export const metadata: Metadata = {
@@ -70,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-AE" className={`${inter.variable} ${cormorant.variable}`} suppressHydrationWarning>
+    <html lang="en-AE" className={`${inter.variable} ${cormorant.variable} ${cormorantItalic.variable}`} suppressHydrationWarning>
       <body className="antialiased bg-background text-foreground min-h-screen flex flex-col" suppressHydrationWarning>
         <GoogleAnalytics />
         <StructuredData />
@@ -78,7 +85,6 @@ export default function RootLayout({
         <main className="flex-grow">{children}</main>
         <SiteFooter />
         <WhatsAppButton />
-        <Toaster />
       </body>
     </html>
   );

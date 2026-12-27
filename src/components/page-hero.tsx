@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { Eyebrow, EditorialHeading } from "./luxury";
-import { ParallaxContent, ParallaxImage } from "./parallax";
+import { ParallaxContent } from "./parallax";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -43,7 +44,15 @@ export function PageHero({
 
         {imageUrl && (
           <div className="relative min-h-[32vh] sm:min-h-[36vh] lg:min-h-[min(70svh,42rem)] overflow-hidden">
-            <ParallaxImage src={imageUrl} speed={0.28} scale={1.06} opacity={1} />
+            <Image
+              src={imageUrl}
+              alt=""
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="object-cover"
+            />
             <div
               className="absolute inset-0 lg:hidden"
               style={{

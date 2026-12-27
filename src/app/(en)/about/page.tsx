@@ -4,7 +4,7 @@ import { ContactBand, EditorialHeading, Hairline, SectionLabel } from "@/compone
 import { PageHero } from "@/components/page-hero";
 import { PageSchema } from "@/components/structured-data";
 import { ParallaxReveal } from "@/components/parallax";
-import { ParallaxSideImage } from "@/components/parallax-side-image";
+import { SideImage } from "@/components/side-image";
 import aboutHero from "@/assets/about-hero.jpg";
 import founderImg from "@/assets/founder-sumeet-bhandari.jpg";
 import philosophyImg from "@/assets/portfolio/portfolio-wedding-mandap.png";
@@ -65,7 +65,7 @@ export default function AboutPage() {
             <ParallaxReveal as="section" className="bg-surface py-28">
                 <div className="mx-auto grid max-w-[1400px] gap-16 px-6 lg:grid-cols-12 lg:px-12 items-center">
                     <div className="lg:col-span-5">
-                        <ParallaxSideImage src={philosophyImg.src} alt="Round outdoor wedding mandap topped with pink, white and blue flowers" />
+                        <SideImage src={philosophyImg.src} alt="Round outdoor wedding mandap topped with pink, white and blue flowers" />
                     </div>
                     <div className="lg:col-span-6 lg:col-start-7">
                         <SectionLabel index="I" label="Who We Are" />
